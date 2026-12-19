@@ -1,5 +1,4 @@
-Index
- · HTML
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -349,6 +348,29 @@ body.in-menu header .secondary{background:#12263a;color:var(--baby)}
 body.in-menu header .secondary:hover{background:#1a3a57;color:#fff}
  
 .header-inner{max-width:1250px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.menu-status-bar{
+ width:100%;margin:0 0 8px;text-align:center;
+}
+.menu-status{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-width:170px;padding:6px 14px;border:1.5px solid #4ade80;
+ border-radius:999px;background:#102a22;color:#86efac;
+ font:800 12px/1.2 Manrope,Tajawal,sans-serif;letter-spacing:.08em;
+ box-shadow:0 0 16px #22c55e30;
+}
+.menu-status::before{
+ content:"";width:7px;height:7px;border-radius:50%;
+ background:#4ade80;box-shadow:0 0 8px #4ade80;
+}
+.menu-status.closed{
+ border-color:#fb7185;background:#2a1018;color:#fecdd3;
+ box-shadow:0 0 16px #fb718530;
+}
+.menu-status.closed::before{background:#fb7185;box-shadow:0 0 8px #fb7185}
+#confirmOrderButton:disabled{
+ cursor:not-allowed;opacity:.55;
+ background:#718096;color:#fff;transform:none;
+}
 .header-logo{
  width:45px;height:45px;border-radius:50%;object-fit:contain;
  background:#fff;padding:2px;border:1.5px solid #89cff0aa;
@@ -668,12 +690,11 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
    </button>
    <button class="category-card" type="button" style="--ly:66%" onclick="chooseMenuCategory('plates',event)">
     <svg viewBox="0 0 200 196" aria-hidden="true">
-     <path class="cat-base" d="M10 30 L190 30 Q196 30 196 36 L196 62 Q196 68 190 68 L184 68 L172 176 Q170 186 160 186 L40 186 Q30 186 28 176 L16 68 L10 68 Q4 68 4 62 L4 36 Q4 30 10 30 Z"/>
-     <path class="cat-detail" d="M16 68 L184 68"/>
-     <path class="cat-detail" d="M82 30 L82 68 M118 30 L118 68"/>
-     <path class="cat-detail" d="M36 92 L164 92"/>
-     <path class="cat-run" pathLength="100" d="M10 30 L190 30 Q196 30 196 36 L196 62 Q196 68 190 68 L184 68 L172 176 Q170 186 160 186 L40 186 Q30 186 28 176 L16 68 L10 68 Q4 68 4 62 L4 36 Q4 30 10 30 Z"/>
-     <path class="cat-run r2" pathLength="100" d="M10 30 L190 30 Q196 30 196 36 L196 62 Q196 68 190 68 L184 68 L172 176 Q170 186 160 186 L40 186 Q30 186 28 176 L16 68 L10 68 Q4 68 4 62 L4 36 Q4 30 10 30 Z"/>
+      <ellipse class="cat-base" cx="100" cy="98" rx="82" ry="70"/>
+      <ellipse class="cat-detail" cx="100" cy="98" rx="57" ry="47"/>
+      <ellipse class="cat-detail" cx="100" cy="98" rx="12" ry="9" style="opacity:.28"/>
+      <path class="cat-run" pathLength="100" d="M18 98 C18 59 55 28 100 28 C145 28 182 59 182 98 C182 137 145 168 100 168 C55 168 18 137 18 98 Z"/>
+      <path class="cat-run r2" pathLength="100" d="M18 98 C18 59 55 28 100 28 C145 28 182 59 182 98 C182 137 145 168 100 168 C55 168 18 137 18 98 Z"/>
     </svg>
     <span class="cat-label"><b>وجبات</b><small>PLATES</small></span>
    </button>
@@ -706,7 +727,7 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
    </div>
   </div>
   <div class="panel location">
-   <div><h3>موقع مطعم سانفور</h3><p>الشارع العام - مقابل الساحة الرئيسية</p><p>يومياً من 11 صباحاً حتى 12 ليلاً</p></div>
+   <div><h3>موقع مطعم سانفور</h3><p>الشارع العام - مقابل الساحة الرئيسية</p><p>يومياً من 12 ظهراً حتى 12 ليلاً</p></div>
    <a class="btn" href="https://maps.google.com/?q=Sanfour+Restaurant" target="_blank" rel="noopener">افتح الخريطة</a>
   </div>
  </div>
@@ -715,6 +736,9 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
 <section id="menu" class="hidden">
  <div id="menuRipple" aria-hidden="true"></div>
  <header>
+   <div class="menu-status-bar">
+    <span id="menuStatus" class="menu-status">OPEN</span>
+   </div>
   <div class="header-inner">
    <div style="display:flex;align-items:center;gap:10px">
     <button class="secondary" onclick="menuBack()">رجوع</button>
@@ -789,7 +813,7 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
    <button class="secondary" onclick="getGPS()">تحديد موقعي الحالي</button>
    <p id="gpsStatus"></p>
   </div>
-  <button style="width:100%;margin-top:18px" onclick="submitOrder()">تأكيد وإرسال الطلب</button>
+  <button id="confirmOrderButton" style="width:100%;margin-top:18px" onclick="submitOrder()">تأكيد وإرسال الطلب</button>
  </div>
 </div>
  
@@ -799,7 +823,7 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
   <img src="l.jpeg" class="logo" alt="Logo">
   <h2>موقع مطعم سانفور</h2>
   <p>الشارع العام - مقابل الساحة الرئيسية</p>
-  <p>يومياً من 11 صباحاً حتى 12 ليلاً</p>
+  <p>يومياً من 12 ظهراً حتى 12 ليلاً</p>
   <a class="btn" href="https://maps.google.com/?q=Sanfour+Restaurant" target="_blank" rel="noopener">افتح الخريطة</a>
  </div>
 </div>
@@ -808,53 +832,53 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
  
 <script>
 const MENU_ITEMS = [
-{id:'s1',cat:'sandwiches',ar:'فاهيتا',en:'Fajita',price:600,img:'drinks/FAHITAA.jpg',desc:'دجاج فاهيتا، مايونيز، فليفلة، بصل، موزاريلا، بطاطا مقلية',remove:['بلا مايونيز','بلا فليفلة','بلا بصل','بلا موزاريلا','بلا بطاطا']},
-{id:'s2',cat:'sandwiches',ar:'مكسيكانا',en:'Mexicana',price:600,img:'sandwishes/mexican.jpg',desc:'دجاج مكسيكانا، فليفلة، بصل، مايونيز، جبنة، بندورة، حر، بطاطا مقلية',remove:['بلا فليفلة','بلا بصل','بلا مايونيز','بلا جبنة','بلا بندورة','بلا حر','بلا بطاطا']},
-{id:'s3',cat:'sandwiches',ar:'فرانسيسكو',en:'Francesco',price:500,img:'sandwishes/fransescoo.jpg',desc:'دجاج، شيدر، بوك، مايونيز، ذرة، خس، صويا، بطاطا مقلية',remove:['بلا شيدر','بلا بوك','بلا مايونيز','بلا ذرة','بلا خس','بلا صويا','بلا بطاطا']},
-{id:'s4',cat:'sandwiches',ar:'تشيكن ساب',en:'Chicken Sub',price:500,img:'sandwishes/chiken sub.jpg',desc:'دجاج، شيدر، بوك، مايونيز، ثوم، ذرة، كبيس، خس، بطاطا مقلية',remove:['بلا شيدر','بلا بوك','بلا مايونيز','بلا ثوم','بلا ذرة','بلا كبيس','بلا خس','بلا بطاطا']},
-{id:'s5',cat:'sandwiches',ar:'سجق',en:'Sajouq',price:500,img:'sandwishes/sojoq.jpg',desc:'سجق، مايونيز، ثوم، خردل، بندورة، خس، كبيس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ثوم','بلا خردل','بلا بندورة','بلا خس','بلا كبيس','بلا حامض','بلا بطاطا']},
-{id:'s6',cat:'sandwiches',ar:'مقانق',en:'Makanek',price:500,img:'sandwishes/makaanek sandwish.jpg',desc:'مقانق صغيرة، بندورة، مخلل، بطاطا مقلية',remove:['بلا بندورة','بلا مخلل','بلا بطاطا']},
-{id:'s7',cat:'sandwiches',ar:'تشيكن تندرز',en:'Chicken Tenders',price:500,img:'sandwishes/crispy sandwish.jpg',desc:'تندرز، موزاريلا، مايونيز، BBQ، كاتشب، خردل، ذرة، خس، بطاطا مقلية',remove:['بلا موزاريلا','بلا مايونيز','بلا BBQ','بلا كاتشب','بلا خردل','بلا ذرة','بلا خس','بلا بطاطا']},
-{id:'s8',cat:'sandwiches',ar:'كرسبي',en:'Crispy',price:500,img:'sandwishes/crispy.jpg',desc:'دجاج كرسبي، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'s9',cat:'sandwiches',ar:'كرسبي مع جبنة',en:'Crispy with Cheese',price:550,img:'sandwishes/escalop wwith chees.jpg',desc:'دجاج كرسبي، جبنة، ذرة، سلطة، بطاطا مقلية، حار',remove:['بلا جبنة','بلا ذرة','بلا سلطة','بلا بطاطا','بلا حار']},
-{id:'s10',cat:'sandwiches',ar:'طاووق',en:'Tawouk',price:500,img:'sandwishes/tawok.jpg',desc:'طاووق، ثوم، كبيس، سلطة، بطاطا مقلية',remove:['بلا ثوم','بلا كبيس','بلا سلطة','بلا بطاطا']},
-{id:'s11',cat:'sandwiches',ar:'كراب',en:'Crab',price:500,img:'sandwishes/crab.jpg',desc:'كراب، مايونيز، ذرة، كبيس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا حامض','بلا بطاطا']},
-{id:'s12',cat:'sandwiches',ar:'كراب وقريدس',en:'Crab & Shrimp',price:700,img:'sandwishes/crab aand shrimps.jpg',desc:'كراب، قريدس، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض','بلا بطاطا']},
-{id:'s13',cat:'sandwiches',ar:'قريدس بانيه',en:'Shrimp Pané',price:600,img:'sandwishes/shrim pane sandwish.jpg',desc:'قريدس بانيه، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض','بلا بطاطا']},
-{id:'s14',cat:'sandwiches',ar:'قريدس',en:'Shrimp',price:600,img:'sandwishes/shrimp.jpg',desc:'قريدس، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض','بلا بطاطا']},
-{id:'s15',cat:'sandwiches',ar:'تشاينيز',en:'Chinese',price:600,img:'sandwishes/chines sandwish.jpg',desc:'دجاج صيني، فليفلة، بصل، ذرة، جبنة، مايونيز حار، بطاطا مقلية',remove:['بلا فليفلة','بلا بصل','بلا ذرة','بلا جبنة','بلا مايونيز حار','بلا بطاطا']},
-{id:'s16',cat:'sandwiches',ar:'روستو',en:'Rosto',price:600,img:'sandwishes/rasto sandwish.jpg',desc:'روستو، خردل، بندورة، كبيس، خس، بطاطا مقلية',remove:['بلا خردل','بلا بندورة','بلا كبيس','بلا خس','بلا بطاطا']},
-{id:'s17',cat:'sandwiches',ar:'فيلادلفيا',en:'Philadelphia',price:600,img:'sandwishes/phila delpha.jpg',desc:'لحمة، فليفلة، بصل، مايونيز، جبنة، بطاطا مقلية',remove:['بلا فليفلة','بلا بصل','بلا مايونيز','بلا جبنة','بلا بطاطا']},
-{id:'s18',cat:'sandwiches',ar:'كوردن بلو',en:'Cordon Bleu',price:600,img:'sandwishes/cordon bleu sandwish.jpg',desc:'كوردن بلو، مايونيز، ذرة، خس، موزاريلا، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا خس','بلا موزاريلا','بلا بطاطا']},
-{id:'s19',cat:'sandwiches',ar:'اسكالوب',en:'Escalope',price:500,img:'sandwishes/escaalop sandwish.jpg',desc:'اسكالوب، سلطة، بطاطا مقلية، كاتشب (نفس الكرسبي العادي)',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'s20',cat:'sandwiches',ar:'اسكالوب مع جبنة',en:'Escalope with Cheese',price:550,img:'sandwishes/escalop wwith chees.jpg',desc:'اسكالوب مع جبنة (نفس الاسكالوب العادي)',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'s21',cat:'sandwiches',ar:'شاورما دجاج',en:'Chicken Shawarma',price:500,img:'sandwishes/chiken chawerma.jpg',desc:'شاورما دجاج، ثوم، كبيس، بطاطا مقلية',remove:['بلا ثوم','بلا كبيس','بلا بطاطا']},
-{id:'b1',cat:'burgers',ar:'بيف برغر',en:'Beef Burger',price:350,img:'burgers/burguer.jpg',desc:'قطعة لحم بقري، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'b2',cat:'burgers',ar:'بيف تشيز برغر',en:'Beef Cheese Burger',price:400,img:'burgers/beef ches burgur.jpg',desc:'قطعة لحم بقري مع جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'b3',cat:'burgers',ar:'تشيكن برغر',en:'Chicken Burger',price:350,img:'burgers/chiken burguer.jpg',desc:'قطعة دجاج، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'b4',cat:'burgers',ar:'تشيكن تشيز برغر',en:'Chicken Cheese Burger',price:400,img:'burgers/chiken ches burger.jpg',desc:'قطعة دجاج مع جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'b7',cat:'burgers',ar:'دبل بيف برغر',en:'Double Beef Burger',price:550,img:'burgers/doubel bef burger.jpg',desc:'قطعتا لحم بقري، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'b8',cat:'burgers',ar:'دبل بيف تشيز برغر',en:'Double Beef Cheese Burger',price:550,img:'burgers/ches doubel beef burguer.jpg',desc:'قطعتا لحم بقري مع جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'b9',cat:'burgers',ar:'دبل تشيكن برغر',en:'Double Chicken Burger',price:550,img:'burgers/doubl  cchiken ches burger.jpg',desc:'قطعتا دجاج، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'b10',cat:'burgers',ar:'دبل تشيكن تشيز برغر',en:'Double Chicken Cheese Burger',price:550,img:'burgers/doubl  cchiken ches burger.jpg',desc:'قطعتا دجاج مع جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'b5',cat:'burgers',ar:'أمريكان برغر',en:'American Burger',price:400,img:'burgers/american.jpg',desc:'برغر أمريكان، مايونيز، خس، بندورة، جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا مايونيز','بلا خس','بلا بندورة','بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'b6',cat:'burgers',ar:'زنغر',en:'Zinger',price:500,img:'burgers/d76912301c085c5452ac53dc478bafc1.jpg',desc:'زنغر، مايونيز، خس، كبيس، BBQ، شيدر، سلطة، بطاطا مقلية، كاتشب',remove:['بلا مايونيز','بلا خس','بلا كبيس','بلا BBQ','بلا شيدر','بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'p1',cat:'plates',ar:'وجبة اسكالوب',en:'Escalope Meal',price:1000,img:'plates/em.jpg',desc:'قطعتا اسكالوب، سلطة، بطاطا مقلية، كاتشب، خبز',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب','بلا خبز']},
-{id:'p2',cat:'plates',ar:'وجبة كرسبي',en:'Crispy Meal',price:1000,img:'plates/cm.jpg',desc:'6 قطع كرسبي، سلطة، بطاطا مقلية، كاتشب، خبز',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب','بلا خبز']},
-{id:'p3',cat:'plates',ar:'وجبة كوردن بلو',en:'Cordon Bleu Meal',price:12000,img:'plates/cbm.jpg',desc:'قطعتا كوردن بلو، سلطة، بطاطا مقلية، صلصة، خبز (بدون كاتشب)',remove:['بلا سلطة','بلا بطاطا','بلا صلصة','بلا خبز']},
-{id:'p4',cat:'plates',ar:'وجبة قريدس بانيه',en:'Shrimp Pané Meal',price:12000,img:'plates/spm.jpg',desc:'12 قطعة قريدس بانيه، مايونيز، ذرة، بطاطا مقلية، صوص، خبز',remove:['بلا مايونيز','بلا ذرة','بلا بطاطا','بلا صوص','بلا خبز']},
-{id:'p5',cat:'plates',ar:'وجبة كرسبي مع تشيدر هالبينو',en:'Crispy Meal with Cheddar Jalapeño',price:1400,img:'drinks/cmc.jpg',desc:'6 قطع كرسبي، ويدجز أو بطاطا مقلية، 4 قطع تشيدر هالبينو، سلطة، صلصة',remove:['بلا ويدجز','بلا بطاطا','بلا تشيدر هالبينو','بلا سلطة','بلا صلصة']},
-{id:'p6',cat:'plates',ar:'وجبة تندرز',en:'Tenders Meal',price:1300,img:'plates/tm.jpg',desc:'7 قطع تندرز، بطاطا مقلية، 4 كرات جبنة، سلطة، صلصة',remove:['بلا بطاطا','بلا كرات جبنة','بلا سلطة','بلا صلصة']},
-{id:'p7',cat:'plates',ar:'تشيكن لوديد فرايز',en:'Chicken Loaded Fries',price:700,img:'plates/clm.jpg',desc:'بطاطا مقلية، كرسبي، BBQ، كاتشب، شيدر ذائب',remove:['بلا بطاطا','بلا كرسبي','بلا BBQ','بلا كاتشب','بلا شيدر']},
-{id:'pt1',cat:'potato',ar:'سندويشة بطاطا',en:'Potato Sandwich',price:350,img:'potato/sandwish frise.jpg',desc:'بطاطا مقلية ساخنة بالخبز',remove:['بلا بطاطا','بلا خبز']},
-{id:'pt2',cat:'potato',ar:'علبة بطاطا صغيرة',en:'Small Fries',price:250,img:'potato/smal f.jpg',desc:'علبة صغيرة من البطاطا المقلية',remove:['بلا ملح','بلا كاتشب']},
-{id:'pt3',cat:'potato',ar:'صحن بطاطا',en:'Large Fries',price:350,img:'potato/67514d8b588b60f281d479f0391a6706.jpg',desc:'صحن كامل من البطاطا المقلية',remove:['بلا ملح','بلا كاتشب']},
-{id:'pt4',cat:'potato',ar:'بطاطا ويدجز',en:'Wedges',price:350,img:'potato/661642e62e01ed8f031d0c8ee99ccd62.jpg',desc:'علبة بطاطا ويدجز مقرمشة',remove:['بلا ملح','بلا كاتشب']},
-{id:'pt5',cat:'potato',ar:'كرلي فرايز',en:'Curly Fries',price:400,img:'potato/c.jpg',desc:'3 علب كرلي فرايز مقرمشة',remove:['بلا ملح','بلا كاتشب']},
-{id:'d1',cat:'drinks',ar:'بيبسي',en:'Pepsi',price:100,img:'drinks/p.jpg',desc:'',remove:[]},
-{id:'d2',cat:'drinks',ar:'ميرندا',en:'Mirinda',price:100,img:'drinks/m.jpg',desc:'',remove:[]},
-{id:'d3',cat:'drinks',ar:'سفن أب',en:'7UP',price:100,img:'drinks/7.jpg',desc:'',remove:[]},
-{id:'d4',cat:'drinks',ar:'مياه',en:'Water',price:30,img:'drinks/w.jpg',desc:'',remove:[]}
+{id:'s1',cat:'sandwiches',ar:'فاهيتا',en:'Fajita',price:600,img:'FAHITAA.jpg',desc:'دجاج فاهيتا، مايونيز، فليفلة، بصل، موزاريلا، بطاطا مقلية',remove:['بلا مايونيز','بلا فليفلة','بلا بصل','بلا موزاريلا','بلا بطاطا']},
+{id:'s2',cat:'sandwiches',ar:'مكسيكانا',en:'Mexicana',price:600,img:'mexican.jpg',desc:'دجاج مكسيكانا، فليفلة، بصل، مايونيز، جبنة، بندورة، حر، بطاطا مقلية',remove:['بلا فليفلة','بلا بصل','بلا مايونيز','بلا جبنة','بلا بندورة','بلا حر','بلا بطاطا']},
+{id:'s3',cat:'sandwiches',ar:'فرانسيسكو',en:'Francesco',price:500,img:'fransescoo.jpg',desc:'دجاج، شيدر، بوك، مايونيز، ذرة، خس، صويا، بطاطا مقلية',remove:['بلا شيدر','بلا بوك','بلا مايونيز','بلا ذرة','بلا خس','بلا صويا','بلا بطاطا']},
+{id:'s4',cat:'sandwiches',ar:'تشيكن ساب',en:'Chicken Sub',price:500,img:'chiken sub.jpg',desc:'دجاج، شيدر، بوك، مايونيز، ثوم، ذرة، كبيس، خس، بطاطا مقلية',remove:['بلا شيدر','بلا بوك','بلا مايونيز','بلا ثوم','بلا ذرة','بلا كبيس','بلا خس','بلا بطاطا']},
+{id:'s5',cat:'sandwiches',ar:'سجق',en:'Sajouq',price:500,img:'sojoq.jpg',desc:'سجق، مايونيز، ثوم، خردل، بندورة، خس، كبيس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ثوم','بلا خردل','بلا بندورة','بلا خس','بلا كبيس','بلا حامض','بلا بطاطا']},
+{id:'s6',cat:'sandwiches',ar:'مقانق',en:'Makanek',price:500,img:'makaanek sandwish.jpg',desc:'مقانق صغيرة، بندورة، مخلل، بطاطا مقلية',remove:['بلا بندورة','بلا مخلل','بلا بطاطا']},
+{id:'s7',cat:'sandwiches',ar:'تشيكن تندرز',en:'Chicken Tenders',price:500,img:'crispy sandwish.jpg',desc:'تندرز، موزاريلا، مايونيز، BBQ، كاتشب، خردل، ذرة، خس، بطاطا مقلية',remove:['بلا موزاريلا','بلا مايونيز','بلا BBQ','بلا كاتشب','بلا خردل','بلا ذرة','بلا خس','بلا بطاطا']},
+{id:'s8',cat:'sandwiches',ar:'كرسبي',en:'Crispy',price:500,img:'crispy.jpg',desc:'دجاج كرسبي، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'s9',cat:'sandwiches',ar:'كرسبي مع جبنة',en:'Crispy with Cheese',price:550,img:'escalop wwith chees.jpg',desc:'دجاج كرسبي، جبنة، ذرة، سلطة، بطاطا مقلية، حار',remove:['بلا جبنة','بلا ذرة','بلا سلطة','بلا بطاطا','بلا حار']},
+{id:'s10',cat:'sandwiches',ar:'طاووق',en:'Tawouk',price:500,img:'tawok.jpg',desc:'طاووق، ثوم، كبيس، سلطة، بطاطا مقلية',remove:['بلا ثوم','بلا كبيس','بلا سلطة','بلا بطاطا']},
+{id:'s11',cat:'sandwiches',ar:'كراب',en:'Crab',price:500,img:'crab.jpg',desc:'كراب، مايونيز، ذرة، كبيس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا حامض','بلا بطاطا']},
+{id:'s12',cat:'sandwiches',ar:'كراب وقريدس',en:'Crab & Shrimp',price:700,img:'crab aand shrimps.jpg',desc:'كراب، قريدس، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض','بلا بطاطا']},
+{id:'s13',cat:'sandwiches',ar:'قريدس بانيه',en:'Shrimp Pané',price:600,img:'shrim pane sandwish.jpg',desc:'قريدس بانيه، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض','بلا بطاطا']},
+{id:'s14',cat:'sandwiches',ar:'قريدس',en:'Shrimp',price:600,img:'shrimp.jpg',desc:'قريدس، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض','بلا بطاطا']},
+{id:'s15',cat:'sandwiches',ar:'تشاينيز',en:'Chinese',price:600,img:'chines sandwish.jpg',desc:'دجاج صيني، فليفلة، بصل، ذرة، جبنة، مايونيز حار، بطاطا مقلية',remove:['بلا فليفلة','بلا بصل','بلا ذرة','بلا جبنة','بلا مايونيز حار','بلا بطاطا']},
+{id:'s16',cat:'sandwiches',ar:'روستو',en:'Rosto',price:600,img:'rasto sandwish.jpg',desc:'روستو، خردل، بندورة، كبيس، خس، بطاطا مقلية',remove:['بلا خردل','بلا بندورة','بلا كبيس','بلا خس','بلا بطاطا']},
+{id:'s17',cat:'sandwiches',ar:'فيلادلفيا',en:'Philadelphia',price:600,img:'phila delpha.jpg',desc:'لحمة، فليفلة، بصل، مايونيز، جبنة، بطاطا مقلية',remove:['بلا فليفلة','بلا بصل','بلا مايونيز','بلا جبنة','بلا بطاطا']},
+{id:'s18',cat:'sandwiches',ar:'كوردن بلو',en:'Cordon Bleu',price:600,img:'cordon bleu sandwish.jpg',desc:'كوردن بلو، مايونيز، ذرة، خس، موزاريلا، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا خس','بلا موزاريلا','بلا بطاطا']},
+{id:'s19',cat:'sandwiches',ar:'اسكالوب',en:'Escalope',price:500,img:'escaalop sandwish.jpg',desc:'اسكالوب، سلطة، بطاطا مقلية، كاتشب (نفس الكرسبي العادي)',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'s20',cat:'sandwiches',ar:'اسكالوب مع جبنة',en:'Escalope with Cheese',price:550,img:'escalop wwith chees.jpg',desc:'اسكالوب مع جبنة (نفس الاسكالوب العادي)',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'s21',cat:'sandwiches',ar:'شاورما دجاج',en:'Chicken Shawarma',price:500,img:'chiken chawerma.jpg',desc:'شاورما دجاج، ثوم، كبيس، بطاطا مقلية',remove:['بلا ثوم','بلا كبيس','بلا بطاطا']},
+{id:'b1',cat:'burgers',ar:'بيف برغر',en:'Beef Burger',price:350,img:'burguer.jpg',desc:'قطعة لحم بقري، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'b2',cat:'burgers',ar:'بيف تشيز برغر',en:'Beef Cheese Burger',price:400,img:'beef ches burgur.jpg',desc:'قطعة لحم بقري مع جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'b3',cat:'burgers',ar:'تشيكن برغر',en:'Chicken Burger',price:350,img:'chiken burguer.jpg',desc:'قطعة دجاج، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'b4',cat:'burgers',ar:'تشيكن تشيز برغر',en:'Chicken Cheese Burger',price:400,img:'chiken ches burger.jpg',desc:'قطعة دجاج مع جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'b7',cat:'burgers',ar:'دبل بيف برغر',en:'Double Beef Burger',price:550,img:'doubel bef burger.jpg',desc:'قطعتا لحم بقري، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'b8',cat:'burgers',ar:'دبل بيف تشيز برغر',en:'Double Beef Cheese Burger',price:550,img:'ches doubel beef burguer.jpg',desc:'قطعتا لحم بقري مع جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'b9',cat:'burgers',ar:'دبل تشيكن برغر',en:'Double Chicken Burger',price:550,img:'doubl  cchiken ches burger.jpg',desc:'قطعتا دجاج، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'b10',cat:'burgers',ar:'دبل تشيكن تشيز برغر',en:'Double Chicken Cheese Burger',price:550,img:'doubl  cchiken ches burger.jpg',desc:'قطعتا دجاج مع جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'b5',cat:'burgers',ar:'أمريكان برغر',en:'American Burger',price:400,img:'american.jpg',desc:'برغر أمريكان، مايونيز، خس، بندورة، جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا مايونيز','بلا خس','بلا بندورة','بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'b6',cat:'burgers',ar:'زنغر',en:'Zinger',price:500,img:'d76912301c085c5452ac53dc478bafc1.jpg',desc:'زنغر، مايونيز، خس، كبيس، BBQ، شيدر، سلطة، بطاطا مقلية، كاتشب',remove:['بلا مايونيز','بلا خس','بلا كبيس','بلا BBQ','بلا شيدر','بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'p1',cat:'plates',ar:'وجبة اسكالوب',en:'Escalope Meal',price:1000,img:'em.jpg',desc:'قطعتا اسكالوب، سلطة، بطاطا مقلية، كاتشب، خبز',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب','بلا خبز']},
+{id:'p2',cat:'plates',ar:'وجبة كرسبي',en:'Crispy Meal',price:1000,img:'cm.jpg',desc:'6 قطع كرسبي، سلطة، بطاطا مقلية، كاتشب، خبز',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب','بلا خبز']},
+{id:'p3',cat:'plates',ar:'وجبة كوردن بلو',en:'Cordon Bleu Meal',price:12000,img:'cbm.jpg',desc:'قطعتا كوردن بلو، سلطة، بطاطا مقلية، صلصة، خبز (بدون كاتشب)',remove:['بلا سلطة','بلا بطاطا','بلا صلصة','بلا خبز']},
+{id:'p4',cat:'plates',ar:'وجبة قريدس بانيه',en:'Shrimp Pané Meal',price:12000,img:'spm.jpg',desc:'12 قطعة قريدس بانيه، مايونيز، ذرة، بطاطا مقلية، صوص، خبز',remove:['بلا مايونيز','بلا ذرة','بلا بطاطا','بلا صوص','بلا خبز']},
+{id:'p5',cat:'plates',ar:'وجبة كرسبي مع تشيدر هالبينو',en:'Crispy Meal with Cheddar Jalapeño',price:1400,img:'cmc.jpg',desc:'6 قطع كرسبي، ويدجز أو بطاطا مقلية، 4 قطع تشيدر هالبينو، سلطة، صلصة',remove:['بلا ويدجز','بلا بطاطا','بلا تشيدر هالبينو','بلا سلطة','بلا صلصة']},
+{id:'p6',cat:'plates',ar:'وجبة تندرز',en:'Tenders Meal',price:1300,img:'tm.jpg',desc:'7 قطع تندرز، بطاطا مقلية، 4 كرات جبنة، سلطة، صلصة',remove:['بلا بطاطا','بلا كرات جبنة','بلا سلطة','بلا صلصة']},
+{id:'p7',cat:'plates',ar:'تشيكن لوديد فرايز',en:'Chicken Loaded Fries',price:700,img:'clm.jpg',desc:'بطاطا مقلية، كرسبي، BBQ، كاتشب، شيدر ذائب',remove:['بلا بطاطا','بلا كرسبي','بلا BBQ','بلا كاتشب','بلا شيدر']},
+{id:'pt1',cat:'potato',ar:'سندويشة بطاطا',en:'Potato Sandwich',price:350,img:'sandwish frise.jpg',desc:'بطاطا مقلية ساخنة بالخبز',remove:['بلا بطاطا','بلا خبز']},
+{id:'pt2',cat:'potato',ar:'علبة بطاطا صغيرة',en:'Small Fries',price:250,img:'smal f.jpg',desc:'علبة صغيرة من البطاطا المقلية',remove:['بلا ملح','بلا كاتشب']},
+{id:'pt3',cat:'potato',ar:'صحن بطاطا',en:'Large Fries',price:350,img:'67514d8b588b60f281d479f0391a6706.jpg',desc:'صحن كامل من البطاطا المقلية',remove:['بلا ملح','بلا كاتشب']},
+{id:'pt4',cat:'potato',ar:'بطاطا ويدجز',en:'Wedges',price:350,img:'661642e62e01ed8f031d0c8ee99ccd62.jpg',desc:'علبة بطاطا ويدجز مقرمشة',remove:['بلا ملح','بلا كاتشب']},
+{id:'pt5',cat:'potato',ar:'كرلي فرايز',en:'Curly Fries',price:400,img:'c.jpg',desc:'3 علب كرلي فرايز مقرمشة',remove:['بلا ملح','بلا كاتشب']},
+{id:'d1',cat:'drinks',ar:'بيبسي',en:'Pepsi',price:100,img:'p.jpg',desc:'',remove:[]},
+{id:'d2',cat:'drinks',ar:'ميرندا',en:'Mirinda',price:100,img:'m.jpg',desc:'',remove:[]},
+{id:'d3',cat:'drinks',ar:'سفن أب',en:'7UP',price:100,img:'7.jpg',desc:'',remove:[]},
+{id:'d4',cat:'drinks',ar:'مياه',en:'Water',price:30,img:'w.jpg',desc:'',remove:[]}
 ];
  
 const categories=[
@@ -868,6 +892,22 @@ const SANFOUR_WHATSAPP='96171020607';
 let currentMode='delivery', currentCategory='all';
 let selectedItem=null, modalQty=1, cart=[];
 let removed=[], added=[], gpsLink='';
+let restaurantOpen=false;
+
+function updateRestaurantStatus(){
+ const now=new Date();
+ restaurantOpen=now.getHours()>=12;
+ const status=document.getElementById('menuStatus');
+ const confirmButton=document.getElementById('confirmOrderButton');
+ if(status){
+  status.classList.toggle('closed',!restaurantOpen);
+  status.textContent=restaurantOpen?'OPEN':'CLOSED';
+ }
+ if(confirmButton){
+  confirmButton.disabled=!restaurantOpen;
+  confirmButton.textContent=restaurantOpen?'تأكيد وإرسال الطلب':'المطعم مغلق الآن';
+ }
+}
  
 function updateScrollMotion(){
  const isMenu=document.body.classList.contains('in-menu');
@@ -1101,6 +1141,8 @@ function getGPS(){
  },()=>{document.getElementById('gpsStatus').textContent='تعذر تحديد الموقع، أدخل العنوان يدوياً'});
 }
 function submitOrder(){
+ updateRestaurantStatus();
+ if(!restaurantOpen){toast('المطعم مغلق الآن — الطلبات متاحة من 12 ظهراً حتى 12 ليلاً');return}
  if(!cart.length){toast('السلة فارغة');return}
  let details=[];
  const address=document.getElementById('address').value.trim();
@@ -1190,6 +1232,8 @@ if(introSeen||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 window.addEventListener('scroll',updateScrollMotion,{passive:true});
 buildCategories();renderMenu();updateMode();
+updateRestaurantStatus();
+setInterval(updateRestaurantStatus,60000);
 </script>
 </body>
 </html>
